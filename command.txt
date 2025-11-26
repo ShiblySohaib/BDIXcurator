@@ -1,0 +1,1 @@
+pyinstaller --onefile --icon=icon.ico --add-data "FTPsource.txt;." --add-data "LiveTvsource.txt;." BDIXcurator.py

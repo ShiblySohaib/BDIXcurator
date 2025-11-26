@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BDIX Curator</title>
+    <style>
+        :root {
+            --bg: #121212;
+            --surface: #1e1e1e;
+            --surface-hover: #2a2a2a;
+            --border: #333;
+            --text: #e0e0e0;
+            --text-muted: #888;
+            --accent: #00e5ff;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            font-size: 13px;
+            margin: 0;
+            padding: 30px 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* --- CENTERED HEADER STYLING --- */
+        header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.2em;
+            font-weight: 800;
+            letter-spacing: 3px;
+            margin: 0 0 5px 0;
+            color: var(--text);
+            text-transform: uppercase;
+            text-shadow: 0 0 15px rgba(0, 229, 255, 0.15);
+        }
+        
+        h1 span { color: var(--accent); }
+
+        .subtitle {
+            font-family: monospace;
+            color: var(--text-muted);
+            font-size: 1em;
+            margin-bottom: 15px;
+        }
+
+        .meta-pill {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-family: 'Consolas', monospace;
+            font-size: 0.85em;
+            color: var(--accent);
+            display: inline-flex;
+            gap: 15px;
+        }
+
+        /* --- COLLAPSIBLE SECTIONS --- */
+        details {
+            background: var(--surface);
+            border-radius: 6px;
+            overflow: hidden;
+            margin-bottom: 15px;
+            border: 1px solid var(--border);
+        }
+
+        summary {
+            padding: 10px 15px;
+            cursor: pointer;
+            background: var(--surface);
+            font-weight: 600;
+            font-size: 1.05em;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: background 0.2s;
+            color: #fff;
+        }
+
+        details[open] summary {
+            background: var(--surface-hover);
+            border-bottom: 1px solid var(--border);
+            color: var(--accent);
+        }
+
+        summary:hover { background: #2a2a2a; }
+        
+        summary::after {
+            content: '▼';
+            font-size: 0.7em;
+            color: var(--text-muted);
+            transition: transform 0.2s;
+        }
+        
+        details[open] summary::after { transform: rotate(180deg); }
+        summary::-webkit-details-marker { display: none; }
+
+        /* --- COMPACT LIST STYLING --- */
+        ul { list-style: none; padding: 0; margin: 0; }
+
+        li { border-bottom: 1px solid #252525; }
+        li:last-child { border-bottom: none; }
+
+        .row-link {
+            display: flex;
+            align-items: center;
+            padding: 6px 12px;
+            text-decoration: none;
+            color: var(--text);
+            transition: all 0.1s;
+            font-family: 'Consolas', monospace;
+        }
+
+        .row-link:hover {
+            background-color: var(--surface-hover);
+            padding-left: 16px;
+            color: #fff;
+        }
+
+        .serial {
+            color: var(--text-muted);
+            width: 35px;
+            flex-shrink: 0;
+            font-size: 0.9em;
+            opacity: 0.7;
+        }
+
+        .url { word-break: break-all; font-size: 1.05em; }
+        
+        .header-count {
+            font-weight: normal;
+            font-family: 'Consolas', monospace;
+            opacity: 0.7;
+            margin-left: 5px;
+            font-size: 0.9em;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>BDIX <span>CURATOR</span></h1>
+        <div class="subtitle">Made by Shibly</div>
+        <div class="meta-pill">
+            <span>📅 26 Nov 2025</span>
+            <span style="color: #444">|</span>
+            <span>⏰ 08:05 PM</span>
+        </div>
+    </header>
+
+    <details open>
+        <summary>
+            <span>FTP <span class="header-count">(188)</span></span>
+        </summary>
+        <ul>
+
+            <li>
+                <a href="http://103.103.239.66" target="_blank" class="row-link">
+                    <span class="serial">01.</span>
+                    <span class="url">http://103.103.239.66</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://103.115.253.254" target="_blank" class="row-link">
+                    <span class="serial">02.</span>
+                    <span class="url">http://103.115.253.254</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://103.17.181.43" target="_blank" class="row-link">
+                    <span class="serial">03.</span>
+                    <span class="url">http://103.17.181.43</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://103.112.63.21" target="_blank" class="row-link">
+                    <span class="serial">04.</span>
+                    <span class="url">http://103.112.63.21</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://103.29.127.14" target="_blank" class="row-link">
+                    <span class="serial">05.</span>
+                    <span class="url">http://103.29.127.14</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://103.77.252.113" target="_blank" class="row-link">
+                    <span class="serial">06.</span>
+                    <span class="url">http://103.77.252.113</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://103.91.144.230" target="_blank" class="row-link">
+                    <span class="serial">07.</span>
+                    <span class="url">http://103.91.144.230</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://amaderftp.net" target="_blank" class="row-link">
+                    <span class="serial">08.</span>
+                    <span class="url">http://amaderftp.net</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://creativait.net" target="_blank" class="row-link">
+                    <span class="serial">09.</span>
+                    <span class="url">http://creativait.net</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://circleftp.net" target="_blank" class="row-link">
+                    <span class="serial">10.</span>
+                    <span class="url">http://circleftp.net</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://downloads.geniousnet.com" target="_blank" class="row-link">
+                    <span class="serial">11.</span>
+                    <span class="url">http://downloads.geniousnet.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://citynetbd.com" target="_blank" class="row-link">
+                    <span class="serial">12.</span>
+                    <span class="url">http://citynetbd.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://3netbd.com" target="_blank" class="row-link">
+                    <span class="serial">13.</span>
+                    <span class="url">http://3netbd.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://cns.net.bd" target="_blank" class="row-link">
+                    <span class="serial">14.</span>
+                    <span class="url">http://cns.net.bd</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://flashnetbd.com" target="_blank" class="row-link">
+                    <span class="serial">15.</span>
+                    <span class="url">http://flashnetbd.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://arishabd.net" target="_blank" class="row-link">
+                    <span class="serial">16.</span>
+                    <span class="url">http://arishabd.net</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://aknetworksbd.com" target="_blank" class="row-link">
+                    <span class="serial">17.</span>
+                    <span class="url">http://aknetworksbd.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://ftp4.circleftp.net" target="_blank" class="row-link">
+                    <span class="serial">18.</span>
+                    <span class="url">http://ftp4.circleftp.net</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://abcmoviesbd.com" target="_blank" class="row-link">
+                    <span class="serial">19.</span>
+                    <span class="url">http://abcmoviesbd.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://fun.mcnbd.com" target="_blank" class="row-link">
+                    <span class="serial">20.</span>
+                    <span class="url">http://fun.mcnbd.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://diginetbd.net" target="_blank" class="row-link">
+                    <span class="serial">21.</span>
+                    <span class="url">http://diginetbd.net</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://aliflailabd.com" target="_blank" class="row-link">
+                    <span class="serial">22.</span>
+                    <span class="url">http://aliflailabd.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://crazyctg.com" target="_blank" class="row-link">
+                    <span class="serial">23.</span>
+                    <span class="url">http://crazyctg.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://mangogamers.com" target="_blank" class="row-link">
+                    <span class="serial">24.</span>
+                    <span class="url">http://mangogamers.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://media.zerointernet.net" target="_blank" class="row-link">
+                    <span class="serial">25.</span>
+                    <span class="url">http://media.zerointernet.net</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://45.123.41.54" target="_blank" class="row-link">
+                    <span class="serial">26.</span>
+                    <span class="url">http://45.123.41.54</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://mathanosto.top" target="_blank" class="row-link">
+                    <span class="serial">27.</span>
+                    <span class="url">http://mathanosto.top</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://file.khulnaflix.net" target="_blank" class="row-link">
+                    <span class="serial">28.</span>
+                    <span class="url">http://file.khulnaflix.net</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://file.tajpata.com" target="_blank" class="row-link">
+                    <span class="serial">29.</span>
+                    <span class="url">http://file.tajpata.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://mirpurnetbd.com" target="_blank" class="row-link">
+                    <span class="serial">30.</span>
+                    <span class="url">http://mirpurnetbd.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://nagordola.live" target="_blank" class="row-link">
+                    <span class="serial">31.</span>
+                    <span class="url">http://nagordola.live</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://dlnsbd.net" target="_blank" class="row-link">
+                    <span class="serial">32.</span>
+                    <span class="url">http://dlnsbd.net</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://mahirbd.com" target="_blank" class="row-link">
+                    <span class="serial">33.</span>
+                    <span class="url">http://mahirbd.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://fs.satrong.live" target="_blank" class="row-link">
+                    <span class="serial">34.</span>
+                    <span class="url">http://fs.satrong.live</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://new.circleftp.net" target="_blank" class="row-link">
+                    <span class="serial">35.</span>
+                    <span class="url">http://new.circleftp.net</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://ftp.com.bd" target="_blank" class="row-link">
+                    <span class="serial">36.</span>
+                    <span class="url">http://ftp.com.bd</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://halum.net" target="_blank" class="row-link">
+                    <span class="serial">37.</span>
+                    <span class="url">http://halum.net</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://megaflix.tv" target="_blank" class="row-link">
+                    <span class="serial">38.</span>
+                    <span class="url">http://megaflix.tv</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://ftp1.aliflailabd.com" target="_blank" class="row-link">
+                    <span class="serial">39.</span>
+                    <span class="url">http://ftp1.aliflailabd.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://nettig.net" target="_blank" class="row-link">
+                    <span class="serial">40.</span>
+                    <span class="url">http://nettig.net</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://jakianetbd.com" target="_blank" class="row-link">
+                    <span class="serial">41.</span>
+                    <span class="url">http://jakianetbd.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://globalcommunicationbd.com" target="_blank" class="row-link">
+                    <span class="serial">42.</span>
+                    <span class="url">http://globalcommunicationbd.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://khulnaflix.net" target="_blank" class="row-link">
+                    <span class="serial">43.</span>
+                    <span class="url">http://khulnaflix.net</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://movie.smartnetltd.com" target="_blank" class="row-link">
+                    <span class="serial">44.</span>
+                    <span class="url">http://movie.smartnetltd.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://tuhinenterprise.com" target="_blank" class="row-link">
+                    <span class="serial">45.</span>
+                    <span class="url">http://tuhinenterprise.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://vdomela.com" target="_blank" class="row-link">
+                    <span class="serial">46.</span>
+                    <span class="url">http://vdomela.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://moviebazar.net" target="_blank" class="row-link">
+                    <span class="serial">47.</span>
+                    <span class="url">http://moviebazar.net</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://www.activenetworkbd.com" target="_blank" class="row-link">
+                    <span class="serial">48.</span>
+                    <span class="url">http://www.activenetworkbd.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://www.29com.net" target="_blank" class="row-link">
+                    <span class="serial">49.</span>
+                    <span class="url">http://www.29com.net</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://showtimebd.com" target="_blank" class="row-link">
+                    <span class="serial">50.</span>
+                    <span class="url">http://showtimebd.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://www.bbl.net.bd" target="_blank" class="row-link">
+                    <span class="serial">51.</span>
+                    <span class="url">http://www.bbl.net.bd</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://www.bdlan.net" target="_blank" class="row-link">
+                    <span class="serial">52.</span>
+                    <span class="url">http://www.bdlan.net</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://www.beeflix.biz" target="_blank" class="row-link">
+                    <span class="serial">53.</span>
+                    <span class="url">http://www.beeflix.biz</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://www.bhuiyan-online.com" target="_blank" class="row-link">
+                    <span class="serial">54.</span>
+                    <span class="url">http://www.bhuiyan-online.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://www.bnet-bd.com" target="_blank" class="row-link">
+                    <span class="serial">55.</span>
+                    <span class="url">http://www.bnet-bd.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://sisbdisp.com" target="_blank" class="row-link">
+                    <span class="serial">56.</span>
+                    <span class="url">http://sisbdisp.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://uturninternet.com" target="_blank" class="row-link">
+                    <span class="serial">57.</span>
+                    <span class="url">http://uturninternet.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://pandaclubbd.com" target="_blank" class="row-link">
+                    <span class="serial">58.</span>
+                    <span class="url">http://pandaclubbd.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://www.candybd.net" target="_blank" class="row-link">
+                    <span class="serial">59.</span>
+                    <span class="url">http://www.candybd.net</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://www.ddnbd.fun" target="_blank" class="row-link">
+                    <span class="serial">60.</span>
+                    <span class="url">http://www.ddnbd.fun</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://sbnetworkbd.com" target="_blank" class="row-link">
+                    <span class="serial">61.</span>
+                    <span class="url">http://sbnetworkbd.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://www.bdminternet.com" target="_blank" class="row-link">
+                    <span class="serial">62.</span>
+                    <span class="url">http://www.bdminternet.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://www.durantonetworkbd.com" target="_blank" class="row-link">
+                    <span class="serial">63.</span>
+                    <span class="url">http://www.durantonetworkbd.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://smileit.xyz" target="_blank" class="row-link">
+                    <span class="serial">64.</span>
+                    <span class="url">http://smileit.xyz</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://www.geniousnet.com" target="_blank" class="row-link">
+                    <span class="serial">65.</span>
+                    <span class="url">http://www.geniousnet.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://www.futurenet-bd.com" target="_blank" class="row-link">
+                    <span class="serial">66.</span>
+                    <span class="url">http://www.futurenet-bd.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://tajpata.com" target="_blank" class="row-link">
+                    <span class="serial">67.</span>
+                    <span class="url">http://tajpata.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://www.intrepidbd.com" target="_blank" class="row-link">
+                    <span class="serial">68.</span>
+                    <span class="url">http://www.intrepidbd.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://www.anthousebd.net" target="_blank" class="row-link">
+                    <span class="serial">69.</span>
+                    <span class="url">http://www.anthousebd.net</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://www.antbd.net" target="_blank" class="row-link">
+                    <span class="serial">70.</span>
+                    <span class="url">http://www.antbd.net</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://www.nagordola.com.bd" target="_blank" class="row-link">
+                    <span class="serial">71.</span>
+                    <span class="url">http://www.nagordola.com.bd</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://www.as-bd.net" target="_blank" class="row-link">
+                    <span class="serial">72.</span>
+                    <span class="url">http://www.as-bd.net</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://www.itbasebd.com" target="_blank" class="row-link">
+                    <span class="serial">73.</span>
+                    <span class="url">http://www.itbasebd.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://www.bitnetbd.com" target="_blank" class="row-link">
+                    <span class="serial">74.</span>
+                    <span class="url">http://www.bitnetbd.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://www.netplusbd.com" target="_blank" class="row-link">
+                    <span class="serial">75.</span>
+                    <span class="url">http://www.netplusbd.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://www.prisma.net.bd" target="_blank" class="row-link">
+                    <span class="serial">76.</span>
+                    <span class="url">http://www.prisma.net.bd</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://www.bolmovies.com" target="_blank" class="row-link">
+                    <span class="serial">77.</span>
+                    <span class="url">http://www.bolmovies.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://www.radiantbd.net" target="_blank" class="row-link">
+                    <span class="serial">78.</span>
+                    <span class="url">http://www.radiantbd.net</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://www.netcitybd.com" target="_blank" class="row-link">
+                    <span class="serial">79.</span>
+                    <span class="url">http://www.netcitybd.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://www.netonlinebd.com" target="_blank" class="row-link">
+                    <span class="serial">80.</span>
+                    <span class="url">http://www.netonlinebd.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://www.rdconlinebd.net" target="_blank" class="row-link">
+                    <span class="serial">81.</span>
+                    <span class="url">http://www.rdconlinebd.net</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://www.roarzone.info" target="_blank" class="row-link">
+                    <span class="serial">82.</span>
+                    <span class="url">http://www.roarzone.info</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://www.skyinfoonline.net" target="_blank" class="row-link">
+                    <span class="serial">83.</span>
+                    <span class="url">http://www.skyinfoonline.net</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://www.mariumnetwork.com" target="_blank" class="row-link">
+                    <span class="serial">84.</span>
+                    <span class="url">http://www.mariumnetwork.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://www.poshbd.net" target="_blank" class="row-link">
+                    <span class="serial">85.</span>
+                    <span class="url">http://www.poshbd.net</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://www.onesky.com.bd" target="_blank" class="row-link">
+                    <span class="serial">86.</span>
+                    <span class="url">http://www.onesky.com.bd</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://www.showtimebd.com" target="_blank" class="row-link">
+                    <span class="serial">87.</span>
+                    <span class="url">http://www.showtimebd.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://www.plus.net.bd" target="_blank" class="row-link">
+                    <span class="serial">88.</span>
+                    <span class="url">http://www.plus.net.bd</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://www.metaphornet.net" target="_blank" class="row-link">
+                    <span class="serial">89.</span>
+                    <span class="url">http://www.metaphornet.net</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://www.moviemela.live" target="_blank" class="row-link">
+                    <span class="serial">90.</span>
+                    <span class="url">http://www.moviemela.live</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://www.mojarftp.com" target="_blank" class="row-link">
+                    <span class="serial">91.</span>
+                    <span class="url">http://www.mojarftp.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://www.stargatebd.net" target="_blank" class="row-link">
+                    <span class="serial">92.</span>
+                    <span class="url">http://www.stargatebd.net</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://www.smartnetltd.com" target="_blank" class="row-link">
+                    <span class="serial">93.</span>
+                    <span class="url">http://www.smartnetltd.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://www.uniqueonlinebd.com" target="_blank" class="row-link">
+                    <span class="serial">94.</span>
+                    <span class="url">http://www.uniqueonlinebd.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://www.rahulenterprise.com.bd" target="_blank" class="row-link">
+                    <span class="serial">95.</span>
+                    <span class="url">http://www.rahulenterprise.com.bd</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://abibd.com" target="_blank" class="row-link">
+                    <span class="serial">96.</span>
+                    <span class="url">https://abibd.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://addanetwork.net" target="_blank" class="row-link">
+                    <span class="serial">97.</span>
+                    <span class="url">https://addanetwork.net</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://alifanet.com" target="_blank" class="row-link">
+                    <span class="serial">98.</span>
+                    <span class="url">https://alifanet.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://bdlan.net" target="_blank" class="row-link">
+                    <span class="serial">99.</span>
+                    <span class="url">https://bdlan.net</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://aniknetwork.net" target="_blank" class="row-link">
+                    <span class="serial">100.</span>
+                    <span class="url">https://aniknetwork.net</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://ctgoz.com" target="_blank" class="row-link">
+                    <span class="serial">101.</span>
+                    <span class="url">https://ctgoz.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://basnetbd.com" target="_blank" class="row-link">
+                    <span class="serial">102.</span>
+                    <span class="url">https://basnetbd.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://circlenetworkbd.net" target="_blank" class="row-link">
+                    <span class="serial">103.</span>
+                    <span class="url">https://circlenetworkbd.net</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://fmnetworks.net" target="_blank" class="row-link">
+                    <span class="serial">104.</span>
+                    <span class="url">https://fmnetworks.net</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://bhalukabroadband.com" target="_blank" class="row-link">
+                    <span class="serial">105.</span>
+                    <span class="url">https://bhalukabroadband.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://bondhuitbd.com" target="_blank" class="row-link">
+                    <span class="serial">106.</span>
+                    <span class="url">https://bondhuitbd.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://frcbd.net" target="_blank" class="row-link">
+                    <span class="serial">107.</span>
+                    <span class="url">https://frcbd.net</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://asiannetworkbd.net" target="_blank" class="row-link">
+                    <span class="serial">108.</span>
+                    <span class="url">https://asiannetworkbd.net</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://clickonlinebd.com" target="_blank" class="row-link">
+                    <span class="serial">109.</span>
+                    <span class="url">https://clickonlinebd.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://bdflixlive.com" target="_blank" class="row-link">
+                    <span class="serial">110.</span>
+                    <span class="url">https://bdflixlive.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://bongobd.com" target="_blank" class="row-link">
+                    <span class="serial">111.</span>
+                    <span class="url">https://bongobd.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://binimoynet.com" target="_blank" class="row-link">
+                    <span class="serial">112.</span>
+                    <span class="url">https://binimoynet.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://epnetbd.com" target="_blank" class="row-link">
+                    <span class="serial">113.</span>
+                    <span class="url">https://epnetbd.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://ccnetbd.com" target="_blank" class="row-link">
+                    <span class="serial">114.</span>
+                    <span class="url">https://ccnetbd.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://icc.com.bd" target="_blank" class="row-link">
+                    <span class="serial">115.</span>
+                    <span class="url">https://icc.com.bd</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://iccfios.net" target="_blank" class="row-link">
+                    <span class="serial">116.</span>
+                    <span class="url">https://iccfios.net</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://dreamnetbd.com" target="_blank" class="row-link">
+                    <span class="serial">117.</span>
+                    <span class="url">https://dreamnetbd.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://deshnetbd.com" target="_blank" class="row-link">
+                    <span class="serial">118.</span>
+                    <span class="url">https://deshnetbd.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://icctalk.com" target="_blank" class="row-link">
+                    <span class="serial">119.</span>
+                    <span class="url">https://icctalk.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://inspirebroadband.net" target="_blank" class="row-link">
+                    <span class="serial">120.</span>
+                    <span class="url">https://inspirebroadband.net</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://inetisp.net" target="_blank" class="row-link">
+                    <span class="serial">121.</span>
+                    <span class="url">https://inetisp.net</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://helloitbd.com" target="_blank" class="row-link">
+                    <span class="serial">122.</span>
+                    <span class="url">https://helloitbd.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://fiber.colbd.com" target="_blank" class="row-link">
+                    <span class="serial">123.</span>
+                    <span class="url">https://fiber.colbd.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://crazynetbd.com" target="_blank" class="row-link">
+                    <span class="serial">124.</span>
+                    <span class="url">https://crazynetbd.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://fastplex.net" target="_blank" class="row-link">
+                    <span class="serial">125.</span>
+                    <span class="url">https://fastplex.net</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://fastnetbd.org" target="_blank" class="row-link">
+                    <span class="serial">126.</span>
+                    <span class="url">https://fastnetbd.org</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://cueclub.com.bd" target="_blank" class="row-link">
+                    <span class="serial">127.</span>
+                    <span class="url">https://cueclub.com.bd</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://gazipurns.com" target="_blank" class="row-link">
+                    <span class="serial">128.</span>
+                    <span class="url">https://gazipurns.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://gk-network.net" target="_blank" class="row-link">
+                    <span class="serial">129.</span>
+                    <span class="url">https://gk-network.net</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://kbnonlinebd.net" target="_blank" class="row-link">
+                    <span class="serial">130.</span>
+                    <span class="url">https://kbnonlinebd.net</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://khulnanet24.com" target="_blank" class="row-link">
+                    <span class="serial">131.</span>
+                    <span class="url">https://khulnanet24.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://megaspeednet.com" target="_blank" class="row-link">
+                    <span class="serial">132.</span>
+                    <span class="url">https://megaspeednet.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://roarzone.info" target="_blank" class="row-link">
+                    <span class="serial">133.</span>
+                    <span class="url">https://roarzone.info</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://mediaonlinebd.com" target="_blank" class="row-link">
+                    <span class="serial">134.</span>
+                    <span class="url">https://mediaonlinebd.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://netcomisp.net" target="_blank" class="row-link">
+                    <span class="serial">135.</span>
+                    <span class="url">https://netcomisp.net</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://speedo.net.bd" target="_blank" class="row-link">
+                    <span class="serial">136.</span>
+                    <span class="url">https://speedo.net.bd</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://quetelbd.net" target="_blank" class="row-link">
+                    <span class="serial">137.</span>
+                    <span class="url">https://quetelbd.net</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://ssonlinebd.com" target="_blank" class="row-link">
+                    <span class="serial">138.</span>
+                    <span class="url">https://ssonlinebd.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://rodelaonlinebd.com" target="_blank" class="row-link">
+                    <span class="serial">139.</span>
+                    <span class="url">https://rodelaonlinebd.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://mytlinkbd.net" target="_blank" class="row-link">
+                    <span class="serial">140.</span>
+                    <span class="url">https://mytlinkbd.net</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://microlinkbd.net" target="_blank" class="row-link">
+                    <span class="serial">141.</span>
+                    <span class="url">https://microlinkbd.net</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://skynetonlinebd.net" target="_blank" class="row-link">
+                    <span class="serial">142.</span>
+                    <span class="url">https://skynetonlinebd.net</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://planet3communication.com" target="_blank" class="row-link">
+                    <span class="serial">143.</span>
+                    <span class="url">https://planet3communication.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://snsbd.net" target="_blank" class="row-link">
+                    <span class="serial">144.</span>
+                    <span class="url">https://snsbd.net</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://speednetkhulna.com" target="_blank" class="row-link">
+                    <span class="serial">145.</span>
+                    <span class="url">https://speednetkhulna.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://rlcafenet.com" target="_blank" class="row-link">
+                    <span class="serial">146.</span>
+                    <span class="url">https://rlcafenet.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://speedlinkbd.com" target="_blank" class="row-link">
+                    <span class="serial">147.</span>
+                    <span class="url">https://speedlinkbd.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://tnetwork.com.bd" target="_blank" class="row-link">
+                    <span class="serial">148.</span>
+                    <span class="url">https://tnetwork.com.bd</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://sparknetbd.com" target="_blank" class="row-link">
+                    <span class="serial">149.</span>
+                    <span class="url">https://sparknetbd.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://staronline.com.bd" target="_blank" class="row-link">
+                    <span class="serial">150.</span>
+                    <span class="url">https://staronline.com.bd</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.abnctg.net" target="_blank" class="row-link">
+                    <span class="serial">151.</span>
+                    <span class="url">https://www.abnctg.net</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://the-potato.net" target="_blank" class="row-link">
+                    <span class="serial">152.</span>
+                    <span class="url">https://the-potato.net</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.1netbd.com" target="_blank" class="row-link">
+                    <span class="serial">153.</span>
+                    <span class="url">https://www.1netbd.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://velocity.net.bd" target="_blank" class="row-link">
+                    <span class="serial">154.</span>
+                    <span class="url">https://velocity.net.bd</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://sunplex.net" target="_blank" class="row-link">
+                    <span class="serial">155.</span>
+                    <span class="url">https://sunplex.net</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://uniquenetbd.com" target="_blank" class="row-link">
+                    <span class="serial">156.</span>
+                    <span class="url">https://uniquenetbd.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.anosbd.com" target="_blank" class="row-link">
+                    <span class="serial">157.</span>
+                    <span class="url">https://www.anosbd.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.bdconnectctg.net" target="_blank" class="row-link">
+                    <span class="serial">158.</span>
+                    <span class="url">https://www.bdconnectctg.net</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.applenetbd.com" target="_blank" class="row-link">
+                    <span class="serial">159.</span>
+                    <span class="url">https://www.applenetbd.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.cityonlinebd.net" target="_blank" class="row-link">
+                    <span class="serial">160.</span>
+                    <span class="url">https://www.cityonlinebd.net</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.cmclbd.com" target="_blank" class="row-link">
+                    <span class="serial">161.</span>
+                    <span class="url">https://www.cmclbd.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.cybernetbd.com" target="_blank" class="row-link">
+                    <span class="serial">162.</span>
+                    <span class="url">https://www.cybernetbd.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.daulatpuronline.com" target="_blank" class="row-link">
+                    <span class="serial">163.</span>
+                    <span class="url">https://www.daulatpuronline.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.mazedanetworks.net" target="_blank" class="row-link">
+                    <span class="serial">164.</span>
+                    <span class="url">https://www.mazedanetworks.net</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.discoverynetbd.com" target="_blank" class="row-link">
+                    <span class="serial">165.</span>
+                    <span class="url">https://www.discoverynetbd.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.rainbowd.net" target="_blank" class="row-link">
+                    <span class="serial">166.</span>
+                    <span class="url">https://www.rainbowd.net</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.mcnbd.com" target="_blank" class="row-link">
+                    <span class="serial">167.</span>
+                    <span class="url">https://www.mcnbd.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.elite.net.bd" target="_blank" class="row-link">
+                    <span class="serial">168.</span>
+                    <span class="url">https://www.elite.net.bd</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.iranetbd.com" target="_blank" class="row-link">
+                    <span class="serial">169.</span>
+                    <span class="url">https://www.iranetbd.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.skynetbd.net" target="_blank" class="row-link">
+                    <span class="serial">170.</span>
+                    <span class="url">https://www.skynetbd.net</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.netconnectbd.com" target="_blank" class="row-link">
+                    <span class="serial">171.</span>
+                    <span class="url">https://www.netconnectbd.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.rainbownetworkbd.com" target="_blank" class="row-link">
+                    <span class="serial">172.</span>
+                    <span class="url">https://www.rainbownetworkbd.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.sync.net.bd" target="_blank" class="row-link">
+                    <span class="serial">173.</span>
+                    <span class="url">https://www.sync.net.bd</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.iflix.com" target="_blank" class="row-link">
+                    <span class="serial">174.</span>
+                    <span class="url">https://www.iflix.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.lizaonlinebd.com" target="_blank" class="row-link">
+                    <span class="serial">175.</span>
+                    <span class="url">https://www.lizaonlinebd.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.smiritycable.com" target="_blank" class="row-link">
+                    <span class="serial">176.</span>
+                    <span class="url">https://www.smiritycable.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.skynet.com.bd" target="_blank" class="row-link">
+                    <span class="serial">177.</span>
+                    <span class="url">https://www.skynet.com.bd</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.ssaliisp.net" target="_blank" class="row-link">
+                    <span class="serial">178.</span>
+                    <span class="url">https://www.ssaliisp.net</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.skynetchowmuhani.com" target="_blank" class="row-link">
+                    <span class="serial">179.</span>
+                    <span class="url">https://www.skynetchowmuhani.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.novusnetworkbd.com" target="_blank" class="row-link">
+                    <span class="serial">180.</span>
+                    <span class="url">https://www.novusnetworkbd.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.race.net.bd" target="_blank" class="row-link">
+                    <span class="serial">181.</span>
+                    <span class="url">https://www.race.net.bd</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.okay.net.bd" target="_blank" class="row-link">
+                    <span class="serial">182.</span>
+                    <span class="url">https://www.okay.net.bd</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.vcbd.net" target="_blank" class="row-link">
+                    <span class="serial">183.</span>
+                    <span class="url">https://www.vcbd.net</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.rapid.net.bd" target="_blank" class="row-link">
+                    <span class="serial">184.</span>
+                    <span class="url">https://www.rapid.net.bd</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.powernetbd.com" target="_blank" class="row-link">
+                    <span class="serial">185.</span>
+                    <span class="url">https://www.powernetbd.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.vibebd.com" target="_blank" class="row-link">
+                    <span class="serial">186.</span>
+                    <span class="url">https://www.vibebd.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.sknetcity.com" target="_blank" class="row-link">
+                    <span class="serial">187.</span>
+                    <span class="url">https://www.sknetcity.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.yellownetbd.com" target="_blank" class="row-link">
+                    <span class="serial">188.</span>
+                    <span class="url">https://www.yellownetbd.com</span>
+                </a>
+            </li>
+        </ul>
+    </details>
+
+    <details open>
+        <summary>
+            <span>LiveTV <span class="header-count">(10)</span></span>
+        </summary>
+        <ul>
+
+            <li>
+                <a href="http://15.1.1.10" target="_blank" class="row-link">
+                    <span class="serial">01.</span>
+                    <span class="url">http://15.1.1.10</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://103.77.188.2" target="_blank" class="row-link">
+                    <span class="serial">02.</span>
+                    <span class="url">http://103.77.188.2</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://bdiptv.net" target="_blank" class="row-link">
+                    <span class="serial">03.</span>
+                    <span class="url">http://bdiptv.net</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://bciptv.net" target="_blank" class="row-link">
+                    <span class="serial">04.</span>
+                    <span class="url">http://bciptv.net</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://aklivetv.com" target="_blank" class="row-link">
+                    <span class="serial">05.</span>
+                    <span class="url">http://aklivetv.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://c1live.com" target="_blank" class="row-link">
+                    <span class="serial">06.</span>
+                    <span class="url">http://c1live.com</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://tv.khulnaflix.net" target="_blank" class="row-link">
+                    <span class="serial">07.</span>
+                    <span class="url">http://tv.khulnaflix.net</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://hdtv.rangdhanu.live" target="_blank" class="row-link">
+                    <span class="serial">08.</span>
+                    <span class="url">https://hdtv.rangdhanu.live</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="http://tv.satrong.live" target="_blank" class="row-link">
+                    <span class="serial">09.</span>
+                    <span class="url">http://tv.satrong.live</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="https://bongobd.com" target="_blank" class="row-link">
+                    <span class="serial">10.</span>
+                    <span class="url">https://bongobd.com</span>
+                </a>
+            </li>
+        </ul>
+    </details>
+</div></body></html>
